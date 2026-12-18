@@ -1,0 +1,88 @@
+/*
+ * Utilitários: ajustes pontuais usados direto no HTML.
+ * Carregado por último; o !important garante que vençam regras de componente,
+ * como faziam os antigos atributos style="".
+ */
+
+.u-m-0 {
+  margin: 0 !important;
+}
+.u-mt-0 {
+  margin-top: 0 !important;
+}
+.u-mb-12 {
+  margin-bottom: 12px !important;
+}
+.u-mb-14 {
+  margin-bottom: 14px !important;
+}
+.u-min-w-190 {
+  min-width: 190px !important;
+}
+.u-min-w-220 {
+  min-width: 220px !important;
+}
+.u-max-w-40ch {
+  max-width: 40ch !important;
+}
+.u-w-0 {
+  width: 0;
+}
+.u-block {
+  display: block !important;
+}
+.u-border-top-0 {
+  border-top: 0 !important;
+}
+.u-inline-row {
+  display: flex !important;
+  gap: 10px;
+  align-items: center;
+}
+.u-note {
+  font-size: 14px !important;
+  color: #a9acb1 !important;
+}
+.u-text-soft {
+  color: #a9acb1 !important;
+}
+
+.u-bg-teal {
+  background: #2ec4b6 !important;
+}
+.u-bg-lilac {
+  background: #8c7bff !important;
+}
+.u-bg-orange {
+  background: #ff5a36 !important;
+}
+.u-bg-yellow {
+  background: #ffd43b !important;
+}
+
+/* Conversor: duas colunas com o ícone de troca no meio. */
+.r2--swap {
+  grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr) !important;
+}
+.swap--icon {
+  display: grid !important;
+  place-items: center;
+  border: 0 !important;
+  font:
+    700 20px "Space Grotesk",
+    sans-serif !important;
+  color: var(--mute) !important;
+}
+
+/* Botão de envio de arquivo (label com input escondido). */
+.file-btn {
+  display: inline-flex !important;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* Botão escuro (inverte as cores do tema). */
+.btn--ink {
+  background: var(--ink) !important;
+  color: var(--bg) !important;
+}

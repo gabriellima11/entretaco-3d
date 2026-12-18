@@ -1,0 +1,85 @@
+/* Base: variáveis de cor (claro/escuro), reset e tipografia. */
+
+/* VOICE: oficina maker, divertida e direta, sem perder a clareza dos números.
+   IDEA: a peça impressa camada por camada; cada custo é uma camada colorida.
+   PICTURE: a torre de camadas coloridas no cartão preto do resultado.
+   COLOUR+TYPE: amarelo de filamento, preto de contorno, laranja, verde-água, rosa e lilás nas camadas; Space Grotesk nos títulos e números, Inter no texto.
+   LAYOUT: menu em pílulas, título grande, campos em cartões com contorno grosso e sombra deslocada, resultado preto fixo ao lado. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffd43b, #141414);
+  --panel: light-dark(#ffffff, #1f1f1f);
+  --ink: light-dark(#111111, #f4f4f0);
+  --mute: light-dark(#4a4a46, #b4b4ae);
+  --line: light-dark(#e6e1d2, #333333);
+  --edge: light-dark(#111111, #f4f4f0);
+  --sh: light-dark(#111111, #ffd43b);
+  --black: #0c0d0e;
+  --g1: #111111;
+  --g2: #2a2a2a;
+  --g3: #444444;
+  --top: var(--bg);
+  --top-ink: var(--ink);
+  --top-mute: light-dark(#3a3a36, #c9c9c4);
+  --top-line: var(--edge);
+  --top-hov: light-dark(#ffe98a, #262626);
+  --hero: var(--bg);
+  --foot: #111111;
+  --gold: #ffd43b;
+  --acc: #ff5a36;
+  --teal: #2ec4b6;
+  --pink: #ff8fb1;
+  --lilac: #8c7bff;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+:root[data-tema="light"] {
+  color-scheme: light;
+}
+:root[data-tema="dark"] {
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.6 Inter,
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+.num {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 max(5vw, 16px);
+}
+a {
+  color: inherit;
+}
+[hidden] {
+  display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

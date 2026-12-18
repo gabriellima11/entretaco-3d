@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Calculadora Impressão 3D</title>
+    <meta
+      name="claude:search"
+      content="Site de um estúdio de impressão 3D com calculadora de preço para peças FDM, em visual de oficina colorida: fundo amarelo, contornos pretos grossos e cartões com sombra deslocada. A pessoa informa peso do filamento, tempo de impressão, energia, desgaste da máquina, mão de obra, lucro e taxas de venda, e vê o preço sugerido ao vivo num gráfico de rosca. Inclui comparador de canais de venda, gerador de orçamento em PDF, datas comemorativas, guias de materiais e acabamento, cartão de cuidados e conversor de filamento."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/calculator.css" />
+    <link rel="stylesheet" href="css/channels.css" />
+    <link rel="stylesheet" href="css/method.css" />
+    <link rel="stylesheet" href="css/dates.css" />
+    <link rel="stylesheet" href="css/quote.css" />
+    <link rel="stylesheet" href="css/guides.css" />
+    <link rel="stylesheet" href="css/footer.css" />
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/utilities.css" />
+    <script src="js/theme-init.js"></script>
+    <script src="js/core.js" defer></script>
+    <script src="js/calculator.js" defer></script>
+    <script src="js/slicer-import.js" defer></script>
+    <script src="js/dates.js" defer></script>
+    <script src="js/quote-pdf.js" defer></script>
+    <script src="js/quote.js" defer></script>
+    <script src="js/channels.js" defer></script>
+    <script src="js/converter.js" defer></script>
+    <script src="js/guides.js" defer></script>
+    <script src="js/care-card.js" defer></script>
+    <script src="js/router.js" defer></script>
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="wrap">
+        <a class="logo" href="#calculadora">
+          <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+            <rect x="3" y="19" width="20" height="4" fill="#FF5A36" />
+            <rect x="5" y="14" width="16" height="4" fill="currentColor" opacity=".4" />
+            <rect x="7" y="9" width="12" height="4" fill="currentColor" opacity=".7" />
+            <rect x="9" y="4" width="8" height="4" fill="currentColor" />
+          </svg>
+          Entretraço
+        </a>
+        <ul>
+          <li><a href="#calculadora" class="tab" data-v="calc">Calculadora</a></li>
+          <li><a href="#orcamento" class="tab" data-v="orc">Orçamento</a></li>
+          <li>
+            <a href="#datas" class="tab" data-v="datas"
+              >Datas<span class="xs"> comemorativas</span> <span class="cnt" id="navCnt"></span
+            ></a>
+          </li>
+          <li class="xs"><a href="#guias" class="tab" data-v="guias">Guias</a></li>
+          <li class="hbw">
+            <button
+              class="hb tab"
+              id="hb"
+              type="button"
+              data-v="conv"
+              aria-expanded="false"
+              aria-controls="hbm"
+              aria-label="Mais páginas"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <path d="M4 6.5h16M4 12h16M4 17.5h16" />
+              </svg>
+            </button>
+            <div class="hbm" id="hbm" hidden>
+              <div class="grp2">
+                <small>Ferramentas</small
+                ><a href="#conversor"
+                  >Conversor de filamento<span>Metros e gramas, sobra do rolo e peças restantes</span></a
+                ><a href="#canais">Comparar canais de venda<span>Venda direta, Mercado Livre e Shopee</span></a>
+              </div>
+              <div class="grp2">
+                <small>Guias</small><a href="#gmat">Materiais</a><a href="#gaca">Acabamento e quanto cobrar</a
+                ><a href="#gcui">Cartão de cuidados</a><a href="#perguntas">Perguntas frequentes</a>
+              </div>
+            </div>
+          </li>
+        </ul>
+        <div class="tbox">
+          <button class="thm" id="thm" type="button" aria-label="Alternar tema claro e escuro">
+            <svg
+              class="sun"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="4.5" />
+              <path
+                d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"
+              /></svg
+            ><svg
+              class="moon"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <div class="alert" id="alert" hidden>
+      <div class="wrap">
+        <span class="dot" aria-hidden="true"></span><span id="alertTxt"></span><a href="#datas">Ver calendário</a>
+      </div>
+    </div>
+
+    <header class="hero v-calc">
+      <div class="wrap">
+        <div>
+          <h1>Camada por camada,<br />o preço certo.</h1>
+          <p>
+            Arraste o arquivo do fatiador ou digite peso e tempo. Material, energia, máquina, seu trabalho, taxas e
+            lucro entram na conta.
+          </p>
+        </div>
+        <div class="facts">
+          <div><b>8</b><span>componentes de custo</span></div>
+          <div><b>Ao vivo</b><span>atualiza ao digitar</span></div>
+          <div><b>Local</b><span>dados ficam no navegador</span></div>
+        </div>
+      </div>
+    </header>
+
+    <main id="calculadora" class="calc v-calc">
+      <div class="wrap">
+        <div class="sec-h">
+          <div>
+            <h2>Calculadora de preço</h2>
+            <p>Os valores iniciais são exemplos para a Creality SparkX i7. Ajuste à sua realidade.</p>
+          </div>
+          <div class="tools">
+            <label
+              >Material
+              <div class="in u-min-w-190">
+                <select id="mat">
+                  <option value="">Personalizado</option>
+                  <option value="pla">PLA</option>
+                  <option value="petg">PETG</option>
+                  <option value="multi">PLA multicolor (CFS)</option>
+                  <option value="tpu">TPU 95A (flexível)</option>
+                </select>
+              </div></label
+            >
+            <button class="ghost" id="reset">Nova peça</button>
+          </div>
+        </div>
+
+        <div class="imp">
+          <input type="file" id="gfile" accept=".gcode,.gco,.g,.3mf" hidden />
+          <div class="dz" id="dz" role="button" tabindex="0" aria-label="Importar arquivo do fatiador">
+            <div class="ic" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 28 28">
+                <rect x="5" y="21" width="18" height="3" fill="#c99a2e" />
+                <rect x="7" y="17" width="14" height="3" fill="#8a8d92" />
+                <rect x="9" y="13" width="10" height="3" fill="#b9bbbf" />
+                <path d="M14 2v8m0 0l-3.5-3.5M14 10l3.5-3.5" stroke="#e9e9e6" stroke-width="2" fill="none" />
+              </svg>
+            </div>
+            <div>
+              <b>Importar do fatiador</b
+              ><span
+                >Arraste o G-code ou o 3MF fatiado do Creality Print. O peso e o tempo de impressão são preenchidos
+                sozinhos.</span
+              >
+            </div>
+            <span class="ghost pick">Escolher arquivo</span>
+          </div>
+          <div class="ires" id="ires" hidden></div>
+          <div class="ierr" id="ierr" hidden></div>
+        </div>
+
+        <div class="grid">
+          <div class="form" id="ins">
+            <div class="grp">
+              <h3>Filamento</h3>
+              <div class="row">
+                <label
+                  >Peso da peça
+                  <div class="in"><input type="number" id="g" min="0" step="1" /><span>g</span></div></label
+                >
+                <label
+                  >Purga e suportes extras
+                  <div class="in"><input type="number" id="purga" min="0" step="1" /><span>g</span></div></label
+                >
+                <label
+                  >Perda geral
+                  <div class="in"><input type="number" id="perda" min="0" step="1" /><span>%</span></div></label
+                >
+              </div>
+              <div class="row">
+                <label
+                  >Preço do rolo
+                  <div class="in"><span>R$</span><input type="number" id="rolo" min="0" step="0.01" /></div
+                ></label>
+                <label
+                  >Peso do rolo
+                  <div class="in"><input type="number" id="pesoRolo" min="1" step="1" /><span>g</span></div></label
+                >
+              </div>
+              <p class="hint">
+                Em peças multicoloridas, o fatiador informa o filamento gasto na purga. Some esse valor no campo de
+                purga.
+              </p>
+              <p class="hint" id="tpuHint" hidden>
+                TPU na i7: use dureza 95A ou mais, carregando direto na impressora. Pelo CFS Lite, só TPU 64D ou mais
+                duro. Ele imprime mais devagar, então confira o tempo no fatiador.
+              </p>
+            </div>
+            <div class="grp">
+              <h3>Tempo e energia</h3>
+              <div class="row">
+                <label
+                  >Horas de impressão
+                  <div class="in"><input type="number" id="h" min="0" step="1" /><span>h</span></div></label
+                >
+                <label
+                  >Minutos
+                  <div class="in">
+                    <input type="number" id="min" min="0" max="59" step="1" /><span>min</span>
+                  </div></label
+                >
+                <label
+                  >Consumo médio
+                  <div class="in"><input type="number" id="w" min="0" step="5" /><span>W</span></div></label
+                >
+                <label
+                  >Tarifa de energia
+                  <div class="in">
+                    <span>R$</span><input type="number" id="kwh" min="0" step="0.01" /><span>/kWh</span>
+                  </div></label
+                >
+              </div>
+              <p class="hint">
+                Os 700 W da ficha técnica são o pico durante o aquecimento da mesa. Imprimindo PLA, a média costuma
+                ficar perto de 120 a 150 W.
+              </p>
+            </div>
+            <div class="grp">
+              <h3>Máquina</h3>
+              <div class="row">
+                <label
+                  >Preço da impressora
+                  <div class="in"><span>R$</span><input type="number" id="imp" min="0" step="1" /></div
+                ></label>
+                <label
+                  >Vida útil estimada
+                  <div class="in"><input type="number" id="vida" min="1" step="100" /><span>h</span></div></label
+                >
+                <label
+                  >Manutenção
+                  <div class="in">
+                    <span>R$</span><input type="number" id="manut" min="0" step="0.05" /><span>/h</span>
+                  </div></label
+                >
+              </div>
+            </div>
+            <div class="grp">
+              <h3>Trabalho e extras</h3>
+              <div class="row">
+                <label
+                  >Preparo
+                  <div class="in"><input type="number" id="prep" min="0" step="1" /><span>min</span></div></label
+                >
+                <label
+                  >Acabamento e embalagem
+                  <div class="in"><input type="number" id="pos" min="0" step="1" /><span>min</span></div></label
+                >
+                <label
+                  >Valor da sua hora
+                  <div class="in"><span>R$</span><input type="number" id="vh" min="0" step="1" /></div
+                ></label>
+              </div>
+              <div class="row">
+                <label
+                  >Embalagem
+                  <div class="in"><span>R$</span><input type="number" id="emb" min="0" step="0.1" /></div
+                ></label>
+                <label
+                  >Outros insumos
+                  <div class="in"><span>R$</span><input type="number" id="out" min="0" step="0.1" /></div
+                ></label>
+                <label
+                  >Margem para falhas
+                  <div class="in"><input type="number" id="falha" min="0" step="1" /><span>%</span></div></label
+                >
+              </div>
+            </div>
+            <div class="grp">
+              <h3>Lucro e venda</h3>
+              <div class="row">
+                <label
+                  >Lucro sobre o custo
+                  <div class="in"><input type="number" id="lucro" min="0" step="5" /><span>%</span></div></label
+                >
+                <label
+                  >Taxa da plataforma
+                  <div class="in">
+                    <input type="number" id="taxa" min="0" max="90" step="0.5" /><span>%</span>
+                  </div></label
+                >
+                <label
+                  >Taxa fixa por venda
+                  <div class="in"><span>R$</span><input type="number" id="fixa" min="0" step="0.1" /></div
+                ></label>
+                <label
+                  >Impostos
+                  <div class="in">
+                    <input type="number" id="imposto" min="0" max="50" step="0.5" /><span>%</span>
+                  </div></label
+                >
+              </div>
+              <p class="hint">Confira as taxas atuais do canal onde você vende e, se for MEI, a sua tributação.</p>
+            </div>
+          </div>
+
+          <aside class="res" aria-live="polite">
+            <div class="card">
+              <div class="top">
+                <p class="lbl">Preço sugerido por peça</p>
+                <div class="big num" id="preco">R$ 0,00</div>
+                <p class="sub">
+                  <span>Custo de produção <b id="custo">R$ 0,00</b></span
+                  ><span>Lucro líquido <b id="liq">R$ 0,00</b></span>
+                </p>
+              </div>
+              <div class="warn" id="warn"></div>
+              <div class="stage">
+                <div class="block" id="block"></div>
+                <ul class="leg" id="leg"></ul>
+              </div>
+              <div class="kpis">
+                <div><small>Lucro por hora de máquina</small><b id="lh">–</b></div>
+                <div><small>Preço por grama</small><b id="pg">–</b></div>
+                <div><small>Preço mínimo, sem lucro</small><b id="min0">–</b></div>
+              </div>
+              <div class="acts">
+                <label class="tg"><input type="checkbox" id="r90" checked /> Arredondar para ,90</label>
+                <span class="u-inline-row"
+                  ><span id="ok" class="u-note"></span><button class="btn" id="copy">Copiar resumo</button></span
+                >
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <section id="canais" class="chn v-calc">
+      <div class="wrap">
+        <div class="sec-h">
+          <div>
+            <h2>Comparar canais de venda</h2>
+            <p>
+              O mesmo produto da calculadora, com as taxas de cada canal. Veja onde o preço fica mais competitivo e onde
+              sobra mais lucro.
+            </p>
+          </div>
+          <div class="seg2" role="group" aria-label="Modo de comparação" id="cmode">
+            <button type="button" data-m="alvo" aria-pressed="true">Mesmo lucro</button
+            ><button type="button" data-m="preco" aria-pressed="false">Mesmo preço</button>
+          </div>
+        </div>
+        <div class="cbar">
+          <label class="f" id="cpWrap" hidden
+            >Preço de venda (R$)
+            <div class="in"><span>R$</span><input type="number" id="cprice" min="0" step="0.5" /></div
+          ></label>
+          <p class="cnote u-m-0" id="cexp"></p>
+        </div>
+        <div class="cgrid" id="cgrid"></div>
+        <div class="leg2">
+          <span><i class="u-bg-teal"></i>Custo de produção</span><span><i class="u-bg-lilac"></i>Taxas do canal</span
+          ><span><i class="u-bg-orange"></i>Impostos</span><span><i class="u-bg-yellow"></i>Lucro líquido</span>
+        </div>
+        <p class="cnote">
+          Taxas conferidas em dezembro de 2026. Mercado Livre: comissão de 10% a 14% no Clássico e de 15% a 19% no
+          Premium, conforme a categoria. Desde 02/03/2026, quem envia por Coleta, Agência ou Full paga em toda venda um
+          custo de envio pelo peso do pacote e pela faixa de preço (tabela da reputação verde ou sem reputação; abaixo
+          de R$ 19, no máximo metade do preço). No Envios Flex continua o custo fixo por unidade abaixo de R$ 79 e, a
+          partir de R$ 79, a entrega é por sua conta. Shopee: tabela por faixa de preço em vigor desde 1º/10/2026.
+          TikTok Shop: tabela em vigor desde 15/07/2026, com mais 6% (até R$ 50 por item) para quem participa do
+          programa de frete. Amazon: comissão de 10% a 15% conforme a categoria, mínimo de R$ 1, e R$ 2 por item no
+          plano Individual; a logística não entra na conta. A Elo7 encerrou as atividades em maio de 2026. Confira
+          sempre a tabela da sua categoria na central do vendedor.
+        </p>
+      </div>
+    </section>
+
+    <section id="conversor" class="v-conv">
+      <div class="dh">
+        <div class="wrap">
+          <div>
+            <h1>Conversor de filamento</h1>
+            <p>Converta metros e gramas, descubra quanto sobrou no rolo e quantas peças ainda dá para imprimir.</p>
+          </div>
+          <label class="f u-min-w-220"
+            >Material
+            <div class="in"><select id="vmat"></select></div
+          ></label>
+        </div>
+      </div>
+      <div class="conv u-border-top-0">
+        <div class="wrap">
+          <div class="vgrid">
+            <div class="vc">
+              <h3>Metros e gramas</h3>
+              <p class="d">Use quando o fatiador ou a etiqueta mostra só um dos valores.</p>
+              <div class="r2 r2--swap">
+                <label class="f"
+                  >Metros
+                  <div class="in"><input type="number" id="vm" min="0" step="0.1" /><span>m</span></div></label
+                ><span class="swap swap--icon" aria-hidden="true">=</span
+                ><label class="f"
+                  >Gramas
+                  <div class="in"><input type="number" id="vg" min="0" step="1" /><span>g</span></div></label
+                >
+              </div>
+              <label class="f"
+                >Diâmetro
+                <div class="in">
+                  <select id="vd">
+                    <option value="1.75">1,75 mm</option>
+                    <option value="2.85">2,85 mm</option>
+                  </select>
+                </div></label
+              >
+              <div class="out"><b id="vrate">–</b><span id="vrate2"></span></div>
+            </div>
+            <div class="vc">
+              <h3>Quanto sobrou no rolo</h3>
+              <p class="d">Pese o rolo numa balança de cozinha e desconte o carretel vazio.</p>
+              <div class="r2">
+                <label class="f"
+                  >Peso na balança
+                  <div class="in"><input type="number" id="vb" min="0" step="1" /><span>g</span></div></label
+                ><label class="f"
+                  >Carretel vazio
+                  <div class="in"><input type="number" id="vc" min="0" step="1" /><span>g</span></div></label
+                >
+              </div>
+              <p class="d u-m-0">
+                O carretel vazio costuma pesar entre 150 e 250 g. Pese um vazio da sua marca para ter o valor exato.
+              </p>
+              <div class="out">
+                <b id="vrest">–</b><span id="vrest2"></span>
+                <div class="spool"><i id="vspool" class="u-w-0"></i></div>
+              </div>
+            </div>
+            <div class="vc">
+              <h3>Quantas peças ainda dá</h3>
+              <p class="d">Com o filamento que sobrou no rolo ao lado.</p>
+              <div class="r2">
+                <label class="f"
+                  >Filamento por peça
+                  <div class="in"><input type="number" id="vp" min="0" step="0.1" /><span>g</span></div></label
+                ><label class="f"
+                  >Margem de segurança
+                  <div class="in"><input type="number" id="vs" min="0" step="1" /><span>%</span></div></label
+                >
+              </div>
+              <p class="d u-m-0">O peso por peça vem da calculadora (peça + purga). Ajuste se quiser.</p>
+              <div class="out"><b id="vpcs">–</b><span id="vpcs2"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="metodo" class="method v-calc">
+      <div class="wrap">
+        <h2>Como o preço é calculado</h2>
+        <p class="lead">
+          O método segue o que as principais calculadoras do setor usam, com taxas e impostos embutidos no preço final
+          para que o lucro escolhido seja o que realmente sobra.
+        </p>
+        <div class="cols">
+          <article>
+            <h3>Material</h3>
+            <p>Filamento da peça, purga e perdas, pelo preço proporcional do rolo.</p>
+            <code>rolo ÷ peso do rolo × (peso + purga) × (1 + perda)</code>
+          </article>
+          <article>
+            <h3>Energia</h3>
+            <p>Consumo médio da impressora durante todo o tempo de impressão.</p>
+            <code>W ÷ 1000 × horas × tarifa</code>
+          </article>
+          <article>
+            <h3>Máquina</h3>
+            <p>Depreciação pela vida útil estimada, mais a manutenção por hora.</p>
+            <code>(impressora ÷ vida útil + manutenção) × horas</code>
+          </article>
+          <article>
+            <h3>Falhas</h3>
+            <p>Reserva para impressões perdidas, aplicada a material, energia e máquina.</p>
+            <code>(material + energia + máquina) × % falhas</code>
+          </article>
+          <article>
+            <h3>Trabalho</h3>
+            <p>Só o tempo em que você realmente trabalha na peça, mais embalagem e insumos.</p>
+            <code>minutos ÷ 60 × valor da hora + extras</code>
+          </article>
+          <article>
+            <h3>Preço final</h3>
+            <p>Lucro sobre o custo, com taxa da plataforma e impostos já embutidos.</p>
+            <code>(custo × (1 + lucro) + taxa fixa) ÷ (1 − taxas − impostos)</code>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="datas" class="v-datas">
+      <div class="dh">
+        <div class="wrap">
+          <div>
+            <h1>Datas comemorativas</h1>
+            <p>
+              Planeje a produção com antecedência. Quando faltar 2 meses ou menos para uma data, ela ganha destaque aqui
+              e um aviso aparece no topo do site.
+            </p>
+          </div>
+          <div class="seg" role="group" aria-label="Ano do calendário" id="yrs"></div>
+        </div>
+      </div>
+      <div class="soon">
+        <div class="wrap">
+          <h2>Nos próximos 2 meses</h2>
+          <p class="lead">Datas que já pedem preparação: produção de estoque, fotos e anúncios.</p>
+          <div class="sgrid" id="soon"></div>
+        </div>
+      </div>
+      <div class="cal">
+        <div class="wrap">
+          <h2 id="calT">Calendário</h2>
+          <p class="lead">Datas com mais procura no comércio brasileiro, com ideias de peças para cada uma.</p>
+          <div class="mgrid" id="months"></div>
+          <p class="note">
+            Datas móveis (Carnaval, Páscoa, Dia das Mães, Dia dos Pais e Black Friday) são calculadas para cada ano. A
+            volta às aulas varia por estado e escola; a data mostrada é aproximada.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="orcamento" class="v-orc">
+      <div class="dh">
+        <div class="wrap">
+          <div>
+            <h1>Gerador de orçamento</h1>
+            <p>
+              Preencha os itens, confira a prévia e envie ao cliente em PDF ou direto pelo WhatsApp. Seus dados de marca
+              ficam salvos para os próximos orçamentos.
+            </p>
+          </div>
+          <button class="ghost dk" id="oNovo">Novo orçamento</button>
+        </div>
+      </div>
+      <div class="wrap ogrid">
+        <div class="oform" id="oform">
+          <details class="box" id="brandBox">
+            <summary>Sua marca <small id="brandSum"></small></summary>
+            <div class="logo-up">
+              <img id="logoPrev" alt="Logo atual" hidden /><label class="ghost file-btn"
+                >Enviar logo<input
+                  type="file"
+                  id="bLogo"
+                  accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                  hidden /></label
+              ><button class="ghost" id="bLogoRm" hidden>Remover logo</button>
+            </div>
+            <div class="r2">
+              <label class="f">Nome da marca<input data-b="nome" maxlength="60" /></label
+              ><label class="f">Frase curta<input data-b="slogan" maxlength="80" /></label>
+            </div>
+            <div class="r2">
+              <label class="f">Cor da marca<input type="color" data-b="cor" /></label
+              ><label class="f">WhatsApp<input data-b="whats" inputmode="tel" placeholder="(11) 99999-9999" /></label
+              ><label class="f">E-mail<input data-b="email" type="email" /></label>
+            </div>
+            <div class="r2">
+              <label class="f">Instagram<input data-b="insta" placeholder="@suamarca" /></label
+              ><label class="f">Cidade<input data-b="cidade" /></label
+              ><label class="f">CNPJ ou CPF (opcional)<input data-b="doc" /></label>
+            </div>
+          </details>
+
+          <div class="box">
+            <h3>Orçamento e cliente</h3>
+            <div class="r2">
+              <label class="f">Número<input data-k="num" /></label
+              ><label class="f">Data<input type="date" data-k="data" /></label
+              ><label class="f"
+                >Validade<select data-k="val">
+                  <option value="3">3 dias</option>
+                  <option value="7">7 dias</option>
+                  <option value="15">15 dias</option>
+                  <option value="30">30 dias</option>
+                </select></label
+              >
+            </div>
+            <div class="r2">
+              <label class="f">Nome do cliente<input data-k="cli" autocomplete="off" /></label
+              ><label class="f"
+                >WhatsApp do cliente<input data-k="tel" inputmode="tel" placeholder="(11) 99999-9999"
+              /></label>
+            </div>
+          </div>
+
+          <div class="box">
+            <h3>Itens</h3>
+            <div id="items"></div>
+            <div class="btns">
+              <button class="ghost" id="addItem">Adicionar item</button
+              ><button class="ghost" id="addCalc">Usar preço da calculadora</button>
+            </div>
+          </div>
+
+          <div class="box">
+            <h3>Valores e condições</h3>
+            <div class="r2">
+              <label class="f">Desconto<input type="number" min="0" step="0.5" data-k="desc" /></label
+              ><label class="f"
+                >Tipo de desconto<select data-k="dtipo">
+                  <option value="%">Porcentagem (%)</option>
+                  <option value="R$">Valor (R$)</option>
+                </select></label
+              ><label class="f">Frete (R$)<input type="number" min="0" step="0.5" data-k="frete" /></label>
+            </div>
+            <div class="r2">
+              <label class="f"
+                >Entrada para iniciar (%)<input type="number" min="0" max="100" step="5" data-k="sinal" /></label
+              ><label class="f"
+                >Prazo de produção (dias úteis)<input type="number" min="0" step="1" data-k="prazo"
+              /></label>
+            </div>
+            <span class="f">Formas de pagamento</span>
+            <div class="chk" id="pags"></div>
+            <label class="f">Observações<textarea data-k="obs"></textarea></label>
+          </div>
+
+          <div class="box">
+            <h3>Orçamentos recentes</h3>
+            <ul class="rec" id="recent"></ul>
+          </div>
+        </div>
+
+        <div class="oprev">
+          <div class="paper" id="paper" aria-label="Prévia do orçamento"></div>
+          <div class="oact">
+            <button class="pdf" id="oPdf">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" /></svg
+              >Baixar PDF
+            </button>
+            <a class="wa" id="oWa" href="https://wa.me/" target="_blank" rel="noopener"
+              ><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"
+                /></svg
+              >Enviar no WhatsApp</a
+            >
+            <button class="ghost" id="oCopy">Copiar texto</button>
+          </div>
+          <p class="omsg" id="oMsg" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="guias" class="v-guias">
+      <div class="dh">
+        <div class="wrap u-block">
+          <h1>Guias</h1>
+          <p>Para explicar ao cliente o que ele está comprando e para cobrar corretamente pelo acabamento.</p>
+          <div class="gjump">
+            <a href="#gmat">Materiais</a><a href="#gaca">Acabamento</a><a href="#gcui">Cartão de cuidados</a
+            ><a href="#perguntas">Perguntas frequentes</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="gsec" id="gmat">
+        <div class="wrap">
+          <h2>Qual material escolher</h2>
+          <p class="lead">
+            Cada filamento tem um ponto forte. A tabela compara os cinco mais comuns; quanto mais barras, melhor naquele
+            quesito (no preço, mais barras significa mais caro).
+          </p>
+          <div class="mtw"><table class="mt" id="mtab"></table></div>
+          <div class="mcards" id="mcards"></div>
+          <p class="cnote">
+            Valores aproximados: variam entre marcas e configurações de impressão. Temperatura indica a partir de quando
+            a peça começa a amolecer.
+          </p>
+        </div>
+      </div>
+
+      <div class="gsec" id="gaca">
+        <div class="wrap">
+          <h2>Acabamento e quanto cobrar</h2>
+          <p class="lead">
+            Marque as etapas que a peça vai receber. O valor sugerido usa o valor da sua hora e o lucro definidos na
+            calculadora, mais os insumos de cada etapa.
+          </p>
+          <div class="fgrid">
+            <div class="steps" id="fsteps"></div>
+            <aside class="fcalc">
+              <div class="fcard">
+                <h3>Adicional de acabamento</h3>
+                <div class="seg" role="group" aria-label="Tamanho da peça" id="fsize"></div>
+                <dl id="fdl"></dl>
+                <small>Sugestão de cobrança a mais por peça</small>
+                <div class="big2" id="ftot">R$ 0,00</div>
+                <small id="fnote"></small>
+                <button class="btn" id="fadd" type="button">Adicionar ao orçamento</button>
+                <p class="omsg u-text-soft" id="fmsg"></p>
+              </div>
+            </aside>
+          </div>
+          <p class="cnote">
+            Tempos e insumos são estimativas iniciais para começar. Cronometre algumas peças suas para conferir se batem
+            com a sua realidade.
+          </p>
+        </div>
+      </div>
+
+      <div class="gsec" id="gcui">
+        <div class="wrap">
+          <h2>Cartão de cuidados da peça</h2>
+          <p class="lead">
+            Um cartão com a sua marca para ir junto na embalagem, explicando como limpar a peça e o que evitar conforme
+            o material. Passa uma imagem profissional e evita reclamações.
+          </p>
+          <div class="cgrid2">
+            <div class="box u-m-0" id="ccform">
+              <p class="bnote" id="ccbrand"></p>
+              <div class="r2">
+                <label class="f">Material<select id="ccmat"></select></label>
+                <label class="f"
+                  >Tamanho do cartão<select id="ccsz">
+                    <option value="a7">10,5 × 7,4 cm (8 por folha A4)</option>
+                    <option value="a6">14,8 × 10,5 cm (4 por folha A4 deitada)</option>
+                  </select></label
+                >
+              </div>
+              <label class="f u-mb-12"
+                >Nome da peça (opcional)<input id="ccnome" maxlength="50" placeholder="Ex.: Vaso geométrico"
+              /></label>
+              <span class="f">Avisos extras</span>
+              <div class="opts">
+                <label><input type="checkbox" id="ccpint" /> Peça pintada à mão</label>
+                <label><input type="checkbox" id="ccali" checked /> Não indicada para alimentos e bebidas</label>
+                <label><input type="checkbox" id="cckid" /> Contém partes pequenas (crianças menores de 3 anos)</label>
+                <label><input type="checkbox" id="ccext" /> Peça para uso ao ar livre</label>
+              </div>
+              <label class="f u-mb-12">Mensagem final<input id="ccmsg" maxlength="70" /></label>
+              <label class="f u-mb-14"
+                >Quantidade de cartões<input type="number" id="ccqtd" min="1" max="200" step="1"
+              /></label>
+              <div class="btns u-mt-0">
+                <button class="btn btn--ink" id="ccpdf">Baixar PDF para imprimir</button
+                ><button class="ghost" id="cccopy">Copiar texto</button>
+              </div>
+              <p class="omsg" id="ccmsg2" aria-live="polite"></p>
+            </div>
+            <div class="cprev">
+              <div class="desk">
+                <canvas id="ccv" class="ccv" role="img" aria-label="Prévia do cartão de cuidados"></canvas>
+              </div>
+              <p class="cnote">
+                Prévia em proporção real. O PDF vem com linhas de corte; imprima em papel de 180 g ou mais para ficar
+                firme.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="perguntas" class="faq v-guias">
+      <div class="wrap">
+        <h2>Perguntas frequentes</h2>
+        <p class="lead">Dúvidas comuns de quem está começando a vender peças impressas.</p>
+        <details>
+          <summary>Onde encontro o peso e o tempo de impressão?</summary>
+          <p>
+            No fatiador, como o Creality Print. Depois de fatiar o modelo, ele mostra o filamento usado em gramas e o
+            tempo estimado. Você também pode importar o G-code ou o 3MF fatiado no topo da calculadora: o site lê esses
+            valores do arquivo, já incluindo o filamento da purga e da torre de limpeza.
+          </p>
+        </details>
+        <details>
+          <summary>Por que conto só parte do meu tempo?</summary>
+          <p>
+            Enquanto a impressora trabalha sozinha você pode fazer outras coisas, e esse período já está coberto pelo
+            custo da máquina. Conte apenas preparo, remoção de suportes, acabamento e embalagem.
+          </p>
+        </details>
+        <details>
+          <summary>Qual margem de lucro devo usar?</summary>
+          <p>
+            Itens genéricos, como suportes e chaveiros, enfrentam muita concorrência e costumam ter margem menor. Peças
+            personalizadas ou com design próprio aceitam margens bem maiores. Use o preço calculado como piso e compare
+            com anúncios parecidos.
+          </p>
+        </details>
+        <details>
+          <summary>Posso vender qualquer modelo que baixei da internet?</summary>
+          <p>
+            Não necessariamente. Verifique a licença do modelo: muitas proíbem uso comercial. Prefira modelos próprios
+            ou com licença que permita venda.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <div>
+          <a class="logo" href="#calculadora"
+            ><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true">
+              <rect x="3" y="19" width="20" height="4" fill="#FF5A36" />
+              <rect x="5" y="14" width="16" height="4" fill="currentColor" opacity=".4" />
+              <rect x="7" y="9" width="12" height="4" fill="currentColor" opacity=".7" />
+              <rect x="9" y="4" width="8" height="4" fill="currentColor" /></svg
+            >Entretraço</a
+          >
+          <p class="u-max-w-40ch">Peças sob medida em impressão FDM, de protótipos a itens decorativos.</p>
+        </div>
+        <div>
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#calculadora">Calculadora</a></li>
+            <li><a href="#orcamento">Orçamento</a></li>
+            <li><a href="#datas">Datas comemorativas</a></li>
+            <li><a href="#guias">Guias</a></li>
+            <li><a href="#canais">Canais de venda</a></li>
+            <li><a href="#conversor">Conversor de filamento</a></li>
+            <li><a href="#metodo">Método</a></li>
+            <li><a href="#perguntas">Perguntas</a></li>
+          </ul>
+        </div>
+        <p class="legal">
+          Nome e textos são de exemplo; substitua pelos seus. Os valores da calculadora são estimativas.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,61 @@
+/* Seção "Como calculamos". */
+
+.method {
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: clamp(40px, 5vw, 72px) 0;
+}
+.method h2,
+.faq h2 {
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.1;
+  margin: 0 0 8px;
+}
+.lead {
+  color: var(--mute);
+  margin: 0 0 28px;
+  max-width: 64ch;
+}
+.cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 2px solid var(--ink);
+}
+.cols article {
+  padding: 20px 22px 8px 0;
+  margin-right: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.cols h3 {
+  font-size: 18px;
+  margin: 0 0 6px;
+}
+.cols p {
+  margin: 0 0 12px;
+  color: var(--mute);
+  font-size: 15px;
+}
+.cols code {
+  display: block;
+  font:
+    13.5px/1.5 ui-monospace,
+    Menlo,
+    monospace;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 8px 10px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 820px) {
+  .cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cols article {
+    margin-right: 0;
+    padding-right: 0;
+  }
+}
